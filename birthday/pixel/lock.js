@@ -5,7 +5,7 @@
   const Q = new URLSearchParams(location.search), K = 'cupcake-key';
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
   const game = async () => { for (const f of ['sprites', 'art', 'world', 'mini', 'game']) await load(`${f}.js?${V[f]}`); };
-  if (!Q.has('lock')) { try { await load(`../config.js?${V.config}`); return game(); } catch { } }
+  if (!Q.has('lock') && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { try { await load(`../config.js?${V.config}`); return game(); } catch { } }
 
   const norm = s => s.toLowerCase().normalize('NFKC').replace(/[^a-z0-9]/g, '').replace(/(.)\1+/g, '$1');
   const bytes = async u => new Uint8Array(await (await fetch(u)).arrayBuffer());
