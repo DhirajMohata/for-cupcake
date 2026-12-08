@@ -4,3 +4,11 @@ ADMIN-PASSWORD.txt
 xs-picks.png
 kurta-picks.png
 tops-pants-picks.png
+kurta-picks-more.png
+
+# private: her texts, photos, voice notes. never goes on GitHub
+memories/
+
+# birthday game: the plain story stays local, only the sealed copy (pixel/lock) goes online
+birthday/config.js
+birthday/look.html
